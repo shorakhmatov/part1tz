@@ -1,0 +1,129 @@
+/* Knowledge Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.knowledge-base {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.section {
+    padding: 20px;
+    border-right: 1px solid #e0e0e0;
+}
+
+.section:last-child {
+    border-right: none;
+}
+
+.section h2 {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 15px;
+    margin: -20px -20px 20px -20px;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.item {
+    padding: 12px 15px;
+    background-color: #f8f9fa;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.item:hover {
+    background-color: #e9ecef;
+    border-color: #3498db;
+}
+
+.item.selected {
+    background-color: #ffeb3b;
+    border-color: #fbc02d;
+    font-weight: bold;
+}
+
+.content {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    min-height: 200px;
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .knowledge-base {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+    }
+    
+    .section {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .section:last-child {
+        border-bottom: none;
+    }
+    
+    .items {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .item {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+    }
+}
+
+/* Animation for content changes */
+.content.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
